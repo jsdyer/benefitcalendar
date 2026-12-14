@@ -8,6 +8,7 @@ function filter() {
     option.disabled = Boolean(option.value && region.value && option.dataset.region !== 'CA' && option.dataset.region !== region.value);
   }
   if (program.selectedOptions[0]?.disabled) program.value = '';
+  document.querySelector('#ccb-standard').hidden = program.value !== 'ccb';
   const today = localToday();
   const upcoming = [];
   for (const row of rows) {

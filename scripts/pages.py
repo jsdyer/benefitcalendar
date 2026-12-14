@@ -65,6 +65,7 @@ def render(data, target, prefix):
 <label>Region<select id="region">{regions}</select></label><label>Show dates<select id="period">
 <option value="upcoming">Today onward</option><option value="all">All published dates</option></select></label></form>
 <p><a id="download" href="{feed}">Download selected calendar (.ics)</a> · <a id="subscribe" href="webcal://coolcode.ca/benefitcalendar/calendars/{target or 'all'}.ics">Subscribe in a calendar app</a></p>
+<p id="ccb-standard"{'' if target == 'ccb' else ' hidden'}>Waiting on a new application? <a href="https://coolcode.ca/servicepromise/#service=cra-arc.1107" referrerpolicy="no-referrer">Compare CRA processing targets for digital and paper applications</a>. Regular payment dates apply after approval.</p>
 <p id="region-note">Published provincial schedules here cover Alberta, Newfoundland and Labrador, and Ontario. Canada-wide schedules are also available.</p>
 <table><caption>Published payment dates</caption><thead><tr><th scope="col">Date</th><th scope="col">Benefit</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 </section><nav aria-label="Common calendars">{nav}</nav>

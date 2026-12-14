@@ -30,10 +30,14 @@ def main():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                page.locator("#program").select_option("ccb")
+                assert page.locator("#ccb-standard a").is_visible()
+                assert page.locator("#ccb-standard a").get_attribute("href") == "https://coolcode.ca/servicepromise/#service=cra-arc.1107"
                 page.locator("#region").select_option("ON")
                 page.locator("#period").select_option("all")
                 assert page.locator('tr[data-region="AB"]:visible').count() == 0
                 page.locator("#program").select_option("otb")
+                assert page.locator("#ccb-standard").is_hidden()
                 assert page.locator('tr[data-program="otb"]:visible').count() >= 12
                 assert page.locator("#download").get_attribute("href").endswith("/calendars/otb.ics")
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/cpp-payment-dates/")

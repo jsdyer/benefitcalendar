@@ -3,7 +3,7 @@
 [Open the calendar](https://coolcode.ca/benefitcalendar/).
 
 <!-- coolcode:guide -->
-Choose a benefit to see its next published payment and upcoming dates. The Canada-wide view includes CPP, OAS, CCB and the Canada Groceries and Essentials Benefit. Filter provincial schedules for Alberta, Newfoundland and Labrador, or Ontario. Download a calendar or subscribe to its stable ICS address to receive later published dates. Switch to **All published dates** to check a past payment.
+Choose a benefit to see its next published payment and upcoming dates. The Canada-wide view includes CPP, OAS, CCB and the Canada Groceries and Essentials Benefit. Filter provincial schedules for Alberta, Newfoundland and Labrador, or Ontario. Download a calendar or subscribe to its stable ICS address to receive later published dates. Switch to **All published dates** to check a past payment. Select Canada child benefit to open the CRA’s digital and paper application results in Service Promise.
 <!-- /coolcode:guide -->
 
 The [Government of Canada benefits calendar](https://www.canada.ca/en/services/benefits/calendar.html) identifies the administering agency and publishes dates by program and year. Coverage can differ across programs. The discontinued GST/HST credit has its own historical entries. A date is an official scheduled issue date. Individual eligibility, amount and bank posting depend on the recipient and are not collected. Filter choices stay in the browser. CoolCode's standard counter receives the tool ID.
