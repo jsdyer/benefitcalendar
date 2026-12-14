@@ -3,6 +3,7 @@ from datetime import date, datetime, timezone
 from html import escape
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 from search_metadata import add_search_metadata
 
 REGIONS = {'CA': 'Canada-wide', 'AB': 'Alberta', 'NL': 'Newfoundland and Labrador', 'ON': 'Ontario'}
@@ -36,8 +37,28 @@ def date_label(value):
     return date.fromisoformat(value).strftime('%a, %b %d, %Y').replace(' 0', ' ')
 
 
-def render(data, target, prefix):
+def help_template(key, info):
+    def source(link):
+        label, url = link
+        parts = urlsplit(url)
+        if parts.scheme != 'https' or parts.netloc not in ('www.canada.ca', 'www.veterans.gc.ca', 'coolcode.ca'):
+            raise ValueError(f'Unreviewed payment help source for {key}')
+        return f'<a href="{escape(url, quote=True)}" referrerpolicy="no-referrer">{escape(label)}</a>'
+
+    reviewed = date.fromisoformat(info['checked']).isoformat()
+    status = ' · '.join(source(link) for link in info['application'])
+    if status:
+        status = f'<p><strong>Waiting for approval?</strong> {status}</p>'
+    return (f'<template id="help-{escape(key, quote=True)}"><details class="payment-help">'
+            '<summary>Payment missing?</summary>'
+            f'<p><strong>{escape(info["agency"])}</strong> · {source(info["payment"])}</p>'
+            f'{status}<small>Guidance links reviewed {reviewed}. Check the current instructions with the program. '
+            'Keep personal and account details off this page.</small></details></template>')
+
+
+def render(data, target, prefix, help_links=None):
     programs = data['programs']
+    help_markup = ''.join(help_template(key, info) for key, info in (help_links or {}).items() if key in programs)
     events = sorted((day, key, program) for key, program in programs.items() for day in program['dates'])
     choices = ['<option value="">All programs</option>']
     for key, program in programs.items():
@@ -63,10 +84,11 @@ def render(data, target, prefix):
 <p id="asof">Schedule as of <time>{escape(today)}</time>.</p>
 <form id="filters"><label>Program<select id="program" name="program">{''.join(choices)}</select></label>
 <label>Region<select id="region">{regions}</select></label><label>Show dates<select id="period">
-<option value="upcoming">Today onward</option><option value="all">All published dates</option></select></label></form>
+<option value="upcoming">Today onward</option><option value="past">Past dates</option><option value="all">All published dates</option></select></label></form>
 <p><a id="download" href="{feed}">Download selected calendar (.ics)</a> · <a id="subscribe" href="webcal://coolcode.ca/benefitcalendar/calendars/{target or 'all'}.ics">Subscribe in a calendar app</a></p>
 <p id="ccb-standard"{'' if target == 'ccb' else ' hidden'}>Waiting on a new application? <a href="https://coolcode.ca/servicepromise/#service=cra-arc.1107" referrerpolicy="no-referrer">Compare CRA processing targets for digital and paper applications</a>. Regular payment dates apply after approval.</p>
 <p id="region-note">Published provincial schedules here cover Alberta, Newfoundland and Labrador, and Ontario. Canada-wide schedules are also available.</p>
+{help_markup}
 <table><caption>Published payment dates</caption><thead><tr><th scope="col">Date</th><th scope="col">Benefit</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 </section><nav aria-label="Common calendars">{nav}</nav>
 <p>Source checked {escape(today)} · <a href="{escape(data['source'],quote=True)}">Government of Canada benefit calendar</a>.</p>'''
@@ -74,6 +96,7 @@ def render(data, target, prefix):
 
 def publish_pages(stage, template, tool):
     data = json.loads((stage / 'data/calendar.json').read_text())
+    help_links = json.loads((stage / 'payment-help.json').read_text())
     feed_dir = stage / 'calendars'
     feed_dir.mkdir()
     events = sorted((day, key, program) for key, program in data['programs'].items() for day in program['dates'])
@@ -97,7 +120,7 @@ def publish_pages(stage, template, tool):
                         .replace(escape(tool['description']), escape(copy['description']))
                         .replace('href="./style.css"', 'href="../style.css"')
                         .replace('src="./app.mjs"', 'src="../app.mjs"'))
-        page = page.replace('<!-- CALENDAR -->', render(data, target, prefix))
+        page = page.replace('<!-- CALENDAR -->', render(data, target, prefix, help_links))
         destination = stage / slug
         destination.mkdir(exist_ok=True)
         (destination / 'index.html').write_text(add_search_metadata(page, copy))

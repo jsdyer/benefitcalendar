@@ -1,0 +1,124 @@
+{
+  "cpp": {
+    "checked": "2026-12-13",
+    "agency": "Service Canada",
+    "payment": [
+      "CPP payment enquiries and application status",
+      "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html"
+    ],
+    "application": []
+  },
+  "oas": {
+    "checked": "2026-12-13",
+    "agency": "Service Canada",
+    "payment": [
+      "OAS payment enquiries and application status",
+      "https://www.canada.ca/en/employment-social-development/corporate/contact/oas.html"
+    ],
+    "application": []
+  },
+  "ccb": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Missing child benefit payment instructions",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html#toc2"
+    ],
+    "application": [
+      [
+        "Digital application standard",
+        "https://coolcode.ca/servicepromise/#service=cra-arc.1107&standard=STAN00003906"
+      ],
+      [
+        "Paper application standard",
+        "https://coolcode.ca/servicepromise/#service=cra-arc.1107&standard=STAN00003907"
+      ],
+      [
+        "First payment and application status",
+        "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html#toc3"
+      ]
+    ]
+  },
+  "cgeb": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Check for a missing quarterly benefit",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/payment-dates.html"
+    ],
+    "application": []
+  },
+  "gst": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "GST/HST credit payment guidance · footnote 2",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html#fn2"
+    ],
+    "application": []
+  },
+  "cdb": {
+    "checked": "2026-12-13",
+    "agency": "Service Canada",
+    "payment": [
+      "Why a payment may have stopped or changed",
+      "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/payments.html#h2.4"
+    ],
+    "application": [
+      [
+        "What happens after you apply",
+        "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/after-apply.html"
+      ]
+    ]
+  },
+  "vdp": {
+    "checked": "2026-12-13",
+    "agency": "Veterans Affairs Canada",
+    "payment": [
+      "Ask Veterans Affairs about a disability pension payment",
+      "https://www.veterans.gc.ca/en/contact-us"
+    ],
+    "application": [
+      [
+        "How to track an application",
+        "https://www.veterans.gc.ca/en/contact-us/help/my-vac-account-faqs/track-your-applications"
+      ]
+    ]
+  },
+  "nlds": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Provincial disability benefit payment guidance · footnote 2",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html#fn2"
+    ],
+    "application": []
+  },
+  "acfb": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Alberta payment guidance · footnote 1",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html#fn1"
+    ],
+    "application": []
+  },
+  "otb": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Ontario payment guidance · footnote 2",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html#fn2"
+    ],
+    "application": []
+  },
+  "cwb": {
+    "checked": "2026-12-13",
+    "agency": "Canada Revenue Agency",
+    "payment": [
+      "Advance payment guidance · footnote 2",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html#fn2"
+    ],
+    "application": []
+  }
+}
